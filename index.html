@@ -40,7 +40,7 @@
 <!-- 网页字体异步加载，不阻塞渲染；加载失败时使用系统字体 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@500;700;800&display=swap" media="print" id="gfonts" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@500;700;800&display=swap" /></noscript>
-<link rel="stylesheet" href="style.css?v=ccfde5ca" />
+<link rel="stylesheet" href="style.css?v=9b19f626" />
 </head>
 <body>
 <!-- 开场 -->
@@ -62,13 +62,63 @@
 
 <header class="topbar">
   <div class="brand-wrap">
-  <a class="brand" href="./" aria-label="极光多空战场 首页" data-i18n-aria="home">
+  <button class="brand" id="aqBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="aqPop" data-i18n-aria="home" title="极光量化实验室 · 导航">
     <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M10 38 L34 8 L38 10 L14 40 Z" fill="#22d3ee"/><path d="M38 38 L14 8 L10 10 L34 40 Z" fill="#a78bfa"/><circle cx="24" cy="24" r="5" fill="#fde68a"/></svg></span>
     <div class="wordmark">
       <div class="wm-en">AURORA WAR</div>
       <div class="wm-cn"><span data-i18n="wmCn">极光多空战场</span> <span class="wm-tag">LIVE</span></div>
     </div>
-  </a>
+    <span class="aq-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="aq-pop" id="aqPop" role="dialog" aria-label="极光量化实验室导航" hidden>
+    <div class="aq-head">⚡ 极光量化实验室 · 导航 <span class="aq-foot">aqlab.667188.xyz</span></div>
+    <div class="aq-body">
+      <div class="aq-cat"><b>极光量化实验室</b><i>AQLAB</i></div>
+      <div class="aq-grid">
+        <a href="https://aqlab.667188.xyz/" target="_blank" rel="noopener">实验室首页<span>Home</span></a>
+        <a href="https://aqlab.667188.xyz/indicators/" target="_blank" rel="noopener">极光指标库<span>免费 / 商业</span></a>
+        <a href="https://aqlab.667188.xyz/indicators/overview/" target="_blank" rel="noopener">指标总览<span>Overview</span></a>
+        <a href="https://aqlab.667188.xyz/categories/indicator-guides/" target="_blank" rel="noopener">新手指南<span>Getting Started</span></a>
+        <a href="https://aqlab.667188.xyz/categories/indicator-manuals/" target="_blank" rel="noopener">指标说明书<span>Documentation</span></a>
+        <a href="https://aqlab.667188.xyz/categories/practical-guides/" target="_blank" rel="noopener">实战指南<span>Trading Guides</span></a>
+        <a href="https://aqlab.667188.xyz/categories/trading-knowledge/" target="_blank" rel="noopener">交易知识<span>Knowledge</span></a>
+        <a href="https://aqlab.667188.xyz/categories/strategy-research/" target="_blank" rel="noopener">策略研究<span>Research</span></a>
+        <a href="https://aqlab.667188.xyz/categories/lab-updates/" target="_blank" rel="noopener">实验室日志<span>Journal</span></a>
+        <a href="https://aqlab.667188.xyz/about/" target="_blank" rel="noopener">关于与授权<span>About &amp; License</span></a>
+      </div>
+      <div class="aq-cat"><b>购买渠道</b><i>SHOPS</i></div>
+      <div class="aq-grid">
+        <a href="https://openmarket.xyz/chart/user/Mu_Dingx" target="_blank" rel="noopener">OpenMarket<span>官方展示</span></a>
+        <a href="https://market.667188.xyz" target="_blank" rel="noopener">极光量化 Market<span>官方商城</span></a>
+        <a href="https://m.tb.cn/h.jMBpmaE?tk=GGxW65B0mUb" target="_blank" rel="noopener">闲鱼店铺<span>作者店铺</span></a>
+      </div>
+      <div class="aq-cat"><b>新闻资讯</b><i>NEWS</i></div>
+      <div class="aq-grid">
+        <a href="https://news.667188.xyz/" target="_blank" rel="noopener">NewsNow<span>实时资讯</span></a>
+        <a href="https://www.coindesk.com/" target="_blank" rel="noopener">CoinDesk<span>国际新闻</span></a>
+        <a href="https://www.theblock.co/" target="_blank" rel="noopener">The Block<span>行业研究</span></a>
+        <a href="https://www.theblockbeats.info/" target="_blank" rel="noopener">BlockBeats<span>中文资讯</span></a>
+      </div>
+      <div class="aq-cat"><b>行情数据</b><i>MARKETS</i></div>
+      <div class="aq-grid">
+        <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView<span>图表指标</span></a>
+        <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko<span>价格市值</span></a>
+        <a href="https://coinmarketcap.com/" target="_blank" rel="noopener">CoinMarketCap<span>行情排名</span></a>
+        <a href="https://www.coinglass.com/" target="_blank" rel="noopener">CoinGlass<span>合约数据</span></a>
+      </div>
+      <div class="aq-cat"><b>链上与研究</b><i>ON-CHAIN</i></div>
+      <div class="aq-grid">
+        <a href="https://etherscan.io/" target="_blank" rel="noopener">Etherscan<span>ETH 链上</span></a>
+        <a href="https://solscan.io/" target="_blank" rel="noopener">Solscan<span>SOL 链上</span></a>
+        <a href="https://mempool.space/" target="_blank" rel="noopener">Mempool<span>BTC 网络</span></a>
+        <a href="https://dune.com/" target="_blank" rel="noopener">Dune<span>数据查询</span></a>
+        <a href="https://platform.arkhamintelligence.com/" target="_blank" rel="noopener">Arkham<span>实体追踪</span></a>
+        <a href="https://tokenterminal.com/" target="_blank" rel="noopener">Token Terminal<span>协议财务</span></a>
+        <a href="https://messari.io/" target="_blank" rel="noopener">Messari<span>研究报告</span></a>
+        <a href="https://l2beat.com/" target="_blank" rel="noopener">L2BEAT<span>扩容数据</span></a>
+      </div>
+    </div>
+  </div>
     <a class="by-badge" href="https://aqlab.667188.xyz" target="_blank" rel="noopener" title="访问 木丁西 Mu_Dingx" data-i18n-title="byTitle">
       <span class="by-by">by</span><span class="by-name" data-i18n="byName">木丁西</span><span class="by-ico">⚔️</span>
     </a>
@@ -243,6 +293,6 @@
   </div>
   <p class="disclaimer" data-i18n="disclaimer">数据来自 Binance / OKX / Coinbase 公共行情（无需 API Key），仅供娱乐参考，不构成投资建议 · 蓝 = 多 / 买方，红 = 空 / 卖方</p>
 </footer>
-<script type="module" src="js/app.js?v=ccfde5ca"></script>
+<script type="module" src="js/app.js?v=9b19f626"></script>
 </body>
 </html>

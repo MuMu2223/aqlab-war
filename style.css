@@ -57,7 +57,27 @@ a{color:inherit;text-decoration:none}
 /* ---------- 顶栏 ---------- */
 .topbar{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px clamp(12px,3vw,28px)}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-wrap{display:flex;align-items:center;gap:14px;min-width:0;position:relative}
+.brand{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.brand .aq-caret{color:var(--mut);font-size:11px;transition:transform .18s}
+.brand[aria-expanded="true"] .aq-caret{transform:rotate(180deg);color:var(--txt)}
+.aq-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:95;width:min(470px,94vw);max-height:min(600px,72vh);
+  background:rgba(10,14,28,.97);border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(147,197,253,.08);backdrop-filter:blur(14px);overflow:hidden;animation:spIn .15s ease-out}
+.aq-pop[hidden]{display:none}
+.aq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt);font:700 13px var(--sans)}
+.aq-foot{font:600 11px var(--mono);color:var(--mut)}
+.aq-body{overflow:auto;padding:6px 14px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.aq-cat{display:flex;align-items:baseline;gap:8px;padding:12px 4px 6px;font-size:12px}
+.aq-cat b{background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.05em}
+.aq-cat i{font:600 10px var(--mono);font-style:normal;color:var(--mut);letter-spacing:.14em}
+.aq-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.aq-grid a{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);text-decoration:none;font:600 12.5px var(--sans);transition:all .15s;min-width:0}
+.aq-grid a span{font:500 10px var(--mono);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aq-grid a:hover{background:rgba(96,165,250,.14);border-color:var(--line2)}
+@media (max-width:640px){
+  .aq-pop{position:fixed;inset:auto 0 0 0;top:auto;width:auto;max-height:70vh;border-radius:16px 16px 0 0}
+  .aq-grid{grid-template-columns:1fr 1fr}
+}
 .by-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 11px;border-radius:999px;white-space:nowrap;
   background:linear-gradient(135deg,rgba(251,146,60,.22),rgba(234,88,12,.12));border:1px solid rgba(251,146,60,.45);
   box-shadow:0 0 18px rgba(251,146,60,.18),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .2s,box-shadow .2s,background .2s}

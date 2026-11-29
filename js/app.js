@@ -1,10 +1,10 @@
-import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=ccfde5ca';
-import { ls as store } from './store.js?v=ccfde5ca';
-import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=ccfde5ca';
-import { Battle } from './battle.js?v=ccfde5ca';
-import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=ccfde5ca';
-import { AudioController } from './music.js?v=ccfde5ca';
-import { initChat } from './chat.js?v=ccfde5ca';
+import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=9b19f626';
+import { ls as store } from './store.js?v=9b19f626';
+import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=9b19f626';
+import { Battle } from './battle.js?v=9b19f626';
+import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=9b19f626';
+import { AudioController } from './music.js?v=9b19f626';
+import { initChat } from './chat.js?v=9b19f626';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -736,6 +736,14 @@ sList.addEventListener('click', (e) => {
 });
 sList.addEventListener('mousemove', (e) => { const r = e.target.closest('.sp-row'); if (r && +r.dataset.i !== sAct) setAct(+r.dataset.i); });
 document.addEventListener('click', (e) => { if (!sPop.hidden && !e.target.closest('#searchPop') && !e.target.closest('#searchBtn')) closeSearch(); });
+
+// 左上角 AQLAB 导航面板
+const aqBtn = $('aqBtn'), aqPop = $('aqPop');
+function openAq() { aqPop.hidden = false; aqBtn.setAttribute('aria-expanded', 'true'); }
+function closeAq() { aqPop.hidden = true; aqBtn.setAttribute('aria-expanded', 'false'); }
+aqBtn.addEventListener('click', (e) => { e.stopPropagation(); aqPop.hidden ? openAq() : closeAq(); });
+document.addEventListener('click', (e) => { if (!aqPop.hidden && !e.target.closest('#aqPop') && !e.target.closest('#aqBtn')) closeAq(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !aqPop.hidden) closeAq(); });
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
   if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {

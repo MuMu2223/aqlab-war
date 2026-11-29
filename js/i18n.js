@@ -1,5 +1,5 @@
 // 中英文切换：?lang=zh|en > localStorage > 浏览器语言（zh* → 中文，其它 → 英文）
-import { ls as store } from './store.js?v=ccfde5ca';
+import { ls as store } from './store.js?v=9b19f626';
 const KEY = 'cw_lang';
 export const escH = (x) => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function detect() {
@@ -54,7 +54,7 @@ const D = {
     introGather: '集结部队中…', introConn: (l) => `连接战场情报 · ${l}…`, introScout: '侦察敌情中…', introReady: '部队就位',
     introStart: '⚔️ 战斗开始！', introClick: '战鼓已备好 · 点击开战',
     introMusic: '点一下即可开启配乐',
-    home: '极光多空战场 首页', wmCn: '极光多空战场', byTitle: '访问 木丁西 Mu_Dingx', byName: '木丁西',
+    home: '极光量化实验室导航 · aqlab.667188.xyz', wmCn: '极光多空战场', byTitle: '访问 木丁西 Mu_Dingx', byName: '木丁西',
     connecting: '连接中…', source: '数据源', auto: '自动', music: '♪ 配乐',
     audioTitle: '战争配乐 / 音效', audioAria: '战争配乐与音效', apTitle: '⚔️ 战争配乐 <small>随实时战况变化</small>',
     apMusic: '🎵 音乐', apSfx: '💥 音效', apVol: '🔊 音量',
@@ -111,7 +111,7 @@ const D = {
     introGather: 'Mustering the troops…', introConn: (l) => `Connecting to ${l}…`, introScout: 'Scouting the enemy…', introReady: 'Troops in position',
     introStart: '⚔️ Battle begins!', introClick: 'War drums ready · click to fight',
     introMusic: 'One tap turns the music on',
-    home: 'Aurora War home', wmCn: 'Aurora War', byTitle: 'Visit 木丁西 Mu_Dingx', byName: 'Mu_Dingx',
+    home: 'AQLAB navigation · aqlab.667188.xyz', wmCn: 'Aurora War', byTitle: 'Visit 木丁西 Mu_Dingx', byName: 'Mu_Dingx',
     connecting: 'Connecting…', source: 'Data source', auto: 'Auto', music: '♪ Music',
     audioTitle: 'War music / SFX', audioAria: 'War music and sound effects', apTitle: '⚔️ War music <small>follows the live battle</small>',
     apMusic: '🎵 Music', apSfx: '💥 SFX', apVol: '🔊 Volume',
