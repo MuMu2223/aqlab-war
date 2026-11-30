@@ -1,5 +1,5 @@
 // 中英文切换：?lang=zh|en > localStorage > 浏览器语言（zh* → 中文，其它 → 英文）
-import { ls as store } from './store.js?v=081748e3';
+import { ls as store } from './store.js?v=c2e4cfec';
 const KEY = 'cw_lang';
 export const escH = (x) => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function detect() {
@@ -47,7 +47,7 @@ const D = {
     title: (p) => `${p ? p + ' · ' : ''}极光多空战场 | 加密货币实时多空对决`,
     titleLive: (b, p) => `${b} ${p} · 极光多空战场`,
     metaDesc: '极光多空战场：BTC、ETH、SOL、DOGE 等 650+ 币种实时价格、挂单与吃单对决，蓝军（多）vs 红军（空）动画战场。by 木丁西 Mu_Dingx',
-    battleAria: '实时多空战场动画：蓝军代表买方（多），红军代表卖方（空）',
+    battleAria: '实时多空战场动画：蓝军代表买方（多），红军代表卖方（空）', battleFull: '全屏显示战场',
     flowAria: '近 2 分钟主动买卖量柱状图（每 2 秒一根，向上蓝柱为买、向下红柱为卖，折线为累计净买入）', depthAria: '盘口累计深度图：左侧蓝色为买单，右侧红色为卖单',
     h1: '极光多空战场：加密货币实时多空对决',
     introSub: '极 光 多 空 战 场', introGo: '⚔️ 点击进入战场 🔊', introHint: '实时行情驱动 · 战鼓随多空节奏变化',
@@ -104,7 +104,7 @@ const D = {
     title: (p) => `${p ? p + ' · ' : ''}Aurora War | Live crypto battle`,
     titleLive: (b, p) => `${b} ${p} · Aurora War`,
     metaDesc: 'Aurora War: live price, order book and taker flow for BTC, ETH, SOL, DOGE and 650+ coins as an animated battle — Blue Army (bulls) vs Red Army (bears). by 木丁西 Mu_Dingx',
-    battleAria: 'Live battle animation: the blue army is buyers (bulls), the red army is sellers (bears)',
+    battleAria: 'Live battle animation: the blue army is buyers (bulls), the red army is sellers (bears)', battleFull: 'Battlefield fullscreen',
     flowAria: 'Taker buy/sell volume over the last 2 minutes (one bar per 2 seconds: blue up = buys, red down = sells, line = cumulative net buying)', depthAria: 'Cumulative order book depth: bids in blue on the left, asks in red on the right',
     h1: 'Aurora War: live crypto battle',
     introSub: 'AURORA · BULLS · BEARS', introGo: '⚔️ Enter the battlefield 🔊', introHint: 'Driven by live market data · the drums follow the bulls and bears',

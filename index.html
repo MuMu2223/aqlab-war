@@ -40,7 +40,7 @@
 <!-- 网页字体异步加载，不阻塞渲染；加载失败时使用系统字体 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@500;700;800&display=swap" media="print" id="gfonts" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@500;700;800&display=swap" /></noscript>
-<link rel="stylesheet" href="style.css?v=081748e3" />
+<link rel="stylesheet" href="style.css?v=c2e4cfec" />
 </head>
 <body>
 <!-- 开场 -->
@@ -199,6 +199,7 @@
 
   <section class="card battle-card">
     <canvas id="battle" role="img" aria-label="实时多空战场动画：蓝军代表买方（多），红军代表卖方（空）" data-i18n-aria="battleAria"></canvas>
+    <button id="battleFull" class="icon-btn battle-full" type="button" aria-label="全屏显示战场" data-i18n-aria="battleFull" title="全屏显示战场 · Esc 退出">⛶</button>
     <div class="banner" id="banner"></div>
     <div class="hud-l"><span class="flag blue" data-i18n="flagL">多</span><span data-i18n="hudL">蓝军 · 买方</span></div>
     <div class="hud-r"><span data-i18n="hudR">卖方 · 红军</span><span class="flag red" data-i18n="flagS">空</span></div>
@@ -293,6 +294,6 @@
   </div>
   <p class="disclaimer" data-i18n="disclaimer">数据来自 Binance / OKX / Coinbase 公共行情（无需 API Key），仅供娱乐参考，不构成投资建议 · 蓝 = 多 / 买方，红 = 空 / 卖方</p>
 </footer>
-<script type="module" src="js/app.js?v=081748e3"></script>
+<script type="module" src="js/app.js?v=c2e4cfec"></script>
 </body>
 </html>

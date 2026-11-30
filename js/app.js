@@ -1,10 +1,10 @@
-import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=081748e3';
-import { ls as store } from './store.js?v=081748e3';
-import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=081748e3';
-import { Battle } from './battle.js?v=081748e3';
-import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=081748e3';
-import { AudioController } from './music.js?v=081748e3';
-import { initChat } from './chat.js?v=081748e3';
+import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=c2e4cfec';
+import { ls as store } from './store.js?v=c2e4cfec';
+import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=c2e4cfec';
+import { Battle } from './battle.js?v=c2e4cfec';
+import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=c2e4cfec';
+import { AudioController } from './music.js?v=c2e4cfec';
+import { initChat } from './chat.js?v=c2e4cfec';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -744,6 +744,20 @@ function closeAq() { aqPop.hidden = true; aqBtn.setAttribute('aria-expanded', 'f
 aqBtn.addEventListener('click', (e) => { e.stopPropagation(); aqPop.hidden ? openAq() : closeAq(); });
 document.addEventListener('click', (e) => { if (!aqPop.hidden && !e.target.closest('#aqPop') && !e.target.closest('#aqBtn')) closeAq(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !aqPop.hidden) closeAq(); });
+
+// 战场全屏按钮（battle.js 的 ResizeObserver 会自动重算 canvas 分辨率；移动端无全屏 API，按钮已隐藏）
+const bFull = $('battleFull');
+if (bFull) bFull.addEventListener('click', async () => {
+  const stage = document.querySelector('.battle-card');
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document); return;
+  }
+  const req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  if (req) { try { await req.call(stage); return; } catch (e) {}
+  }
+  const reqD = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  if (reqD) reqD.call(document.documentElement).catch(() => {});
+});
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
   if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
