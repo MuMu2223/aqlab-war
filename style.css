@@ -423,13 +423,20 @@ mark.sp-hl{background:none;color:#fde68a}
 .battle-card:fullscreen,.battle-card:-webkit-full-screen{background:var(--bg);border-radius:0}
 .battle-card:fullscreen #battle,.battle-card:-webkit-full-screen #battle{width:100%;height:100%}
 .fs-info{display:none}
-.battle-card:fullscreen .fs-info,.battle-card:-webkit-full-screen .fs-info{display:flex;position:absolute;top:10px;left:12px;z-index:5;align-items:center;gap:9px;background:rgba(5,8,18,.62);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:11px;padding:7px 12px;pointer-events:none}
-.fs-info .fs-coin{font:600 11px var(--mono);color:var(--mut);letter-spacing:.08em}
-.fs-info .fs-px{font:700 17px var(--mono);color:#f1f5f9}
-.fs-info .chg{font:600 11.5px var(--mono)}
-.fs-info .fs-pow{font-size:11.5px;color:var(--mut)}
-.fs-info .fs-pow b{font:700 12.5px var(--mono)}
+.battle-card:fullscreen .fs-info,.battle-card:-webkit-full-screen .fs-info{display:flex;position:absolute;top:10px;left:12px;z-index:5;align-items:center;gap:14px;background:rgba(5,8,18,.62);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:13px;padding:10px 18px;pointer-events:none}
+.fs-info .fs-coin{font:700 14px var(--mono);color:var(--mut);letter-spacing:.08em}
+.fs-info .fs-px{font:700 26px var(--mono);color:#f1f5f9}
+.fs-info .chg{font:700 15px var(--mono)}
+.fs-info .fs-pow{font-size:14px;color:var(--mut)}
+.fs-info .fs-pow b{font:700 16px var(--mono)}
 .fs-info .fs-pow i{font-style:normal;font-weight:600}
+.fs-extra{display:none}
+.battle-card:fullscreen .fs-extra,.battle-card:-webkit-full-screen .fs-extra{display:flex;flex-direction:column;gap:7px;position:absolute;top:10px;right:10px;z-index:5;width:min(300px,38vw);background:rgba(5,8,18,.62);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;pointer-events:none}
+.fs-extra .fe-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fs-extra .fe-t{font-size:12.5px;color:var(--mut)}
+.fs-extra .fe-pct{font:700 15px var(--mono);font-style:normal}
+.fs-extra .fe-trades{display:flex;flex-direction:column;gap:3px}
+.fs-extra .fe-trades div{font:500 10.5px/1.5 var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (pointer:coarse){.battle-full{display:none}} /* 移动端无全屏 API，隐藏按钮 */
 .danmaku{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;contain:strict}
 .dm{position:absolute;left:0;white-space:nowrap;unicode-bidi:isolate;overflow:hidden;max-height:2em;font-weight:800;font-size:17px;line-height:1.5;will-change:transform;max-width:none;

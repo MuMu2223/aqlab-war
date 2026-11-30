@@ -1,10 +1,10 @@
-import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=88be6cd7';
-import { ls as store } from './store.js?v=88be6cd7';
-import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=88be6cd7';
-import { Battle } from './battle.js?v=88be6cd7';
-import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=88be6cd7';
-import { AudioController } from './music.js?v=88be6cd7';
-import { initChat } from './chat.js?v=88be6cd7';
+import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=c6378e8b';
+import { ls as store } from './store.js?v=c6378e8b';
+import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=c6378e8b';
+import { Battle } from './battle.js?v=c6378e8b';
+import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=c6378e8b';
+import { AudioController } from './music.js?v=c6378e8b';
+import { initChat } from './chat.js?v=c6378e8b';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -386,7 +386,7 @@ function updateTitle(force) {
 // ---------- 价格（逐位滚动） ----------
 const priceEl = $('price'); let flashT, lastShown = 0;
 // 全屏信息条镜像（正常模式 .fs-info 隐藏，同步开销可忽略）
-const fsPrice = $('fsPrice'), fsChg = $('fsChg'), fsCoin = $('fsCoin'), fsBlue = $('fsBlue'), fsRed = $('fsRed'), fsState = $('fsState');
+const fsPrice = $('fsPrice'), fsChg = $('fsChg'), fsCoin = $('fsCoin'), fsBlue = $('fsBlue'), fsRed = $('fsRed'), fsState = $('fsState'), fsTk = $('fsTk'), fsBk = $('fsBk'), fsTrades = $('fsTrades');
 function renderPrice(str, prevStr) {
   let html = '';
   for (let i = 0; i < str.length; i++) {
@@ -623,6 +623,12 @@ function refresh() {
   else if (s < -0.08) { st.textContent = T('stRed'); st.className = 'state red'; }
   else { st.textContent = T('stTie'); st.className = 'state'; }
   if (fsBlue) { fsCoin.textContent = coin.toUpperCase(); fsBlue.textContent = bp; fsRed.textContent = 100 - bp; fsState.textContent = st.textContent; fsState.className = st.className.includes('blue') ? 'c-blue' : st.className.includes('red') ? 'c-red' : ''; }
+  if (fsTk) { // 吃单/挂单/战报 → 全屏面板（镜像主卡片，textContent 防转义）
+    fsTk.innerHTML = $('tk10pct').innerHTML; fsBk.innerHTML = $('bk05pct').innerHTML;
+    const rows = [...$('trades').children].slice(0, 4).map(li => li.textContent.replace(/\s+/g, ' ').trim());
+    fsTrades.innerHTML = '';
+    for (const r of rows) { const d = document.createElement('div'); d.textContent = r; fsTrades.appendChild(d); }
+  }
 }
 setInterval(refresh, 400);
 
