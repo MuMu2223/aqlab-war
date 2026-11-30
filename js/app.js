@@ -1,10 +1,10 @@
-import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=c2e4cfec';
-import { ls as store } from './store.js?v=c2e4cfec';
-import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=c2e4cfec';
-import { Battle } from './battle.js?v=c2e4cfec';
-import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=c2e4cfec';
-import { AudioController } from './music.js?v=c2e4cfec';
-import { initChat } from './chat.js?v=c2e4cfec';
+import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=88be6cd7';
+import { ls as store } from './store.js?v=88be6cd7';
+import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=88be6cd7';
+import { Battle } from './battle.js?v=88be6cd7';
+import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=88be6cd7';
+import { AudioController } from './music.js?v=88be6cd7';
+import { initChat } from './chat.js?v=88be6cd7';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -385,6 +385,8 @@ function updateTitle(force) {
 
 // ---------- 价格（逐位滚动） ----------
 const priceEl = $('price'); let flashT, lastShown = 0;
+// 全屏信息条镜像（正常模式 .fs-info 隐藏，同步开销可忽略）
+const fsPrice = $('fsPrice'), fsChg = $('fsChg'), fsCoin = $('fsCoin'), fsBlue = $('fsBlue'), fsRed = $('fsRed'), fsState = $('fsState');
 function renderPrice(str, prevStr) {
   let html = '';
   for (let i = 0; i < str.length; i++) {
@@ -401,6 +403,7 @@ setInterval(() => {
     clearTimeout(flashT); flashT = setTimeout(() => priceEl.classList.remove('up', 'down'), 650);
   }
   renderPrice(str, S.shownStr); S.shownStr = str; lastShown = S.last;
+  if (fsPrice) fsPrice.textContent = str;
   const ch = S.open24h ? (S.last / S.open24h - 1) * 100 : null;
   setMini(coin, S.last, ch);
   updateMeta();
@@ -410,6 +413,7 @@ function updateMeta() {
   if (S.last && S.open24h) {
     const ch = (S.last / S.open24h - 1) * 100, el = $('chg');
     el.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%'; el.className = 'chg ' + (ch >= 0 ? 'pos' : 'neg');
+    if (fsChg) { fsChg.textContent = el.textContent; fsChg.className = el.className; }
   }
   if (S.hi) { $('hi').textContent = fmtP(S.hi); $('lo').textContent = fmtP(S.lo); $('vol').textContent = (S.vol >= 1e6 ? fmtNum(S.vol) : Math.round(S.vol).toLocaleString()) + ' ' + M.base; }
 }
@@ -618,6 +622,7 @@ function refresh() {
   else if (s > 0.08) { st.textContent = T('stBlue'); st.className = 'state blue'; }
   else if (s < -0.08) { st.textContent = T('stRed'); st.className = 'state red'; }
   else { st.textContent = T('stTie'); st.className = 'state'; }
+  if (fsBlue) { fsCoin.textContent = coin.toUpperCase(); fsBlue.textContent = bp; fsRed.textContent = 100 - bp; fsState.textContent = st.textContent; fsState.className = st.className.includes('blue') ? 'c-blue' : st.className.includes('red') ? 'c-red' : ''; }
 }
 setInterval(refresh, 400);
 

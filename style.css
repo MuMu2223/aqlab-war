@@ -418,10 +418,18 @@ mark.sp-hl{background:none;color:#fde68a}
 .chat-note{font-size:10.5px;color:var(--mut);opacity:.75}
 .dm-tog{border:1px solid var(--line2);background:rgba(5,8,18,.55);color:#e2e8f0;border-radius:9px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .dm-tog.off{opacity:.6;text-decoration:line-through}
-.battle-card .dm-tog{position:absolute;right:10px;bottom:8px;z-index:3;backdrop-filter:blur(4px)}
-.battle-full{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:15px}
+.battle-card .dm-tog{position:absolute;right:52px;bottom:8px;z-index:3;backdrop-filter:blur(4px)} /* 让位右侧的全屏按钮 */
+.battle-full{position:absolute;top:auto;bottom:8px;right:10px;z-index:4;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:15px} /* 右下角，弹幕按钮右侧 */
 .battle-card:fullscreen,.battle-card:-webkit-full-screen{background:var(--bg);border-radius:0}
 .battle-card:fullscreen #battle,.battle-card:-webkit-full-screen #battle{width:100%;height:100%}
+.fs-info{display:none}
+.battle-card:fullscreen .fs-info,.battle-card:-webkit-full-screen .fs-info{display:flex;position:absolute;top:10px;left:12px;z-index:5;align-items:center;gap:9px;background:rgba(5,8,18,.62);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:11px;padding:7px 12px;pointer-events:none}
+.fs-info .fs-coin{font:600 11px var(--mono);color:var(--mut);letter-spacing:.08em}
+.fs-info .fs-px{font:700 17px var(--mono);color:#f1f5f9}
+.fs-info .chg{font:600 11.5px var(--mono)}
+.fs-info .fs-pow{font-size:11.5px;color:var(--mut)}
+.fs-info .fs-pow b{font:700 12.5px var(--mono)}
+.fs-info .fs-pow i{font-style:normal;font-weight:600}
 @media (pointer:coarse){.battle-full{display:none}} /* 移动端无全屏 API，隐藏按钮 */
 .danmaku{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;contain:strict}
 .dm{position:absolute;left:0;white-space:nowrap;unicode-bidi:isolate;overflow:hidden;max-height:2em;font-weight:800;font-size:17px;line-height:1.5;will-change:transform;max-width:none;
