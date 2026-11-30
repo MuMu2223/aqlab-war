@@ -1,10 +1,10 @@
-import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=c6378e8b';
-import { ls as store } from './store.js?v=c6378e8b';
-import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=c6378e8b';
-import { Battle } from './battle.js?v=c6378e8b';
-import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=c6378e8b';
-import { AudioController } from './music.js?v=c6378e8b';
-import { initChat } from './chat.js?v=c6378e8b';
+import { FeedManager, SOURCES, fetchMiniTickers, fetchBinance1s, fetchBinanceAggTrades, fetchOkxTrades, fetchCoinbaseTrades } from './feeds.js?v=d92a1cab';
+import { ls as store } from './store.js?v=d92a1cab';
+import { PRESET, universe, loadUniverse, loadTickers, fetchQuoteVolume, thresholdsFor, search as searchCoins, topByVolume, recents, pushRecent, favorites, toggleFav, primarySource } from './markets.js?v=d92a1cab';
+import { Battle } from './battle.js?v=d92a1cab';
+import { t as T, lang, setLang, onLang, applyI18n, fmtUsd, fmtShort, fmtNum, escH } from './i18n.js?v=d92a1cab';
+import { AudioController } from './music.js?v=d92a1cab';
+import { initChat } from './chat.js?v=d92a1cab';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -387,6 +387,15 @@ function updateTitle(force) {
 const priceEl = $('price'); let flashT, lastShown = 0;
 // 全屏信息条镜像（正常模式 .fs-info 隐藏，同步开销可忽略）
 const fsPrice = $('fsPrice'), fsChg = $('fsChg'), fsCoin = $('fsCoin'), fsBlue = $('fsBlue'), fsRed = $('fsRed'), fsState = $('fsState'), fsTk = $('fsTk'), fsBk = $('fsBk'), fsTrades = $('fsTrades');
+// 全屏时钟（对齐整秒刷新；冒号呼吸闪烁用 CSS blink）
+const fsTime = $('fsTime'), fsDate = $('fsDate');
+function tickClock() {
+  if (document.hidden) return;
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  fsTime.innerHTML = p(d.getHours()) + '<i>:</i>' + p(d.getMinutes()) + '<i>:</i>' + p(d.getSeconds());
+  fsDate.textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+setTimeout(() => { tickClock(); setInterval(tickClock, 1000); }, 1001 - Date.now() % 1000);
 function renderPrice(str, prevStr) {
   let html = '';
   for (let i = 0; i < str.length; i++) {
@@ -394,16 +403,17 @@ function renderPrice(str, prevStr) {
     html += /\d/.test(ch) ? `<span class="dg${changed ? ' ch' : ''}">${ch}</span>` : ch;
   }
   priceEl.innerHTML = html;
+  if (fsPrice) fsPrice.innerHTML = html; // 全屏价格同步逐位滚动
 }
 setInterval(() => {
   if (document.hidden || !S.last || S.last === lastShown) return; // 后台不重绘价格数字（标题另由 updateTitle 更新）
   const up = S.last > lastShown, str = '$' + fmtP(S.last);
   if (lastShown) {
     priceEl.classList.remove('up', 'down'); void priceEl.offsetWidth; priceEl.classList.add(up ? 'up' : 'down');
-    clearTimeout(flashT); flashT = setTimeout(() => priceEl.classList.remove('up', 'down'), 650);
+    if (fsPrice) { fsPrice.classList.remove('up', 'down'); void fsPrice.offsetWidth; fsPrice.classList.add(up ? 'up' : 'down'); }
+    clearTimeout(flashT); flashT = setTimeout(() => { priceEl.classList.remove('up', 'down'); if (fsPrice) fsPrice.classList.remove('up', 'down'); }, 650);
   }
   renderPrice(str, S.shownStr); S.shownStr = str; lastShown = S.last;
-  if (fsPrice) fsPrice.textContent = str;
   const ch = S.open24h ? (S.last / S.open24h - 1) * 100 : null;
   setMini(coin, S.last, ch);
   updateMeta();
