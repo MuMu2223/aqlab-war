@@ -1,7 +1,7 @@
 // 匿名喊单评论区 + 弹幕：Supabase REST（读/写）+ Realtime WebSocket（postgres_changes INSERT），不依赖 SDK
-import { ls as store, ss as sessStore } from './store.js?v=d92a1cab';
+import { ls as store, ss as sessStore } from './store.js?v=d5159846';
 // 只使用公开的 publishable key；表开启 RLS，匿名只能读和发，数据库端限流（同 IP 3 秒 1 条 / 每分钟 10 条）
-import { t as T, onLang, lang as _lang } from './i18n.js?v=d92a1cab';
+import { t as T, onLang, lang as _lang } from './i18n.js?v=d5159846';
 
 const SB_URL = 'https://hnffocnfssirpyhpvwxx.supabase.co';
 const SB_KEY = 'sb_publishable_rx-Y1amV25UTFRAwkhH1ww_t96ib4EN';
