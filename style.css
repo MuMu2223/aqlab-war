@@ -436,8 +436,8 @@ mark.sp-hl{background:none;color:#fde68a}
 .fs-info .fs-px .dg{display:inline-block}
 .fs-info .fs-px .dg.ch{animation:digit .45s ease-out}
 /* 全屏时 hud 标签下移，给左上时钟+信息条 / 右上吃单面板让位 */
-.battle-card:fullscreen .hud-l,.battle-card:-webkit-full-screen .hud-l{top:180px;left:14%} /* 与空军标识同高；向中央收，避开蓝方城堡尖顶旗 */
-.battle-card:fullscreen .hud-r,.battle-card:-webkit-full-screen .hud-r{top:180px;right:14%} /* 与多军标识同高；向中央收，避开红方城堡尖顶旗 */
+.battle-card:fullscreen .hud-l,.battle-card:-webkit-full-screen .hud-l{top:calc(40% - 44px);left:14%} /* 贴近地平线(天空/地面分界线)上方；向中央收避开尖顶旗 */
+.battle-card:fullscreen .hud-r,.battle-card:-webkit-full-screen .hud-r{top:calc(40% - 44px);right:14%} /* 与多军标识同高，贴近地平线上方 */
 .fs-info .fs-coin{font:700 14px var(--mono);color:var(--mut);letter-spacing:.08em}
 .fs-info .fs-px{font:700 26px var(--mono);color:#f1f5f9}
 .fs-info .chg{font:700 15px var(--mono)}
